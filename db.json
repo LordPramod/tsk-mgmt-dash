@@ -1,0 +1,252 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Design onboarding flow",
+      "description": "Wireframes and prototype for the new user onboarding.",
+      "status": "in_progress",
+      "priority": "high",
+      "dueDate": "2026-12-04",
+      "createdAt": "2026-11-02T09:07:00.000Z",
+      "assignedUserId": "u1"
+    },
+    {
+      "id": "2",
+      "title": "Fix login redirect bug",
+      "description": "Users land on a blank page after OAuth callback.",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-12-07",
+      "createdAt": "2026-11-03T09:14:00.000Z",
+      "assignedUserId": "u2"
+    },
+    {
+      "id": "3",
+      "title": "Write API documentation",
+      "description": "Document all task endpoints with examples.",
+      "status": "todo",
+      "priority": "medium",
+      "dueDate": "2026-12-10",
+      "createdAt": "2026-11-04T09:21:00.000Z",
+      "assignedUserId": "u3"
+    },
+    {
+      "id": "4",
+      "title": "Set up CI pipeline",
+      "description": "Run lint, type-check and tests on every pull request.",
+      "status": "done",
+      "priority": "medium",
+      "dueDate": "2026-12-13",
+      "createdAt": "2026-11-05T09:28:00.000Z",
+      "assignedUserId": "u4"
+    },
+    {
+      "id": "5",
+      "title": "Update dependencies",
+      "description": "Bump React Query and shadcn/ui to latest stable.",
+      "status": "in_progress",
+      "priority": "low",
+      "dueDate": "2026-12-16",
+      "createdAt": "2026-11-06T09:35:00.000Z",
+      "assignedUserId": "u5"
+    },
+    {
+      "id": "6",
+      "title": "Add dark mode",
+      "description": "Support system theme and a manual toggle.",
+      "status": "todo",
+      "priority": "low",
+      "dueDate": "2026-12-19",
+      "createdAt": "2026-11-07T09:42:00.000Z",
+      "assignedUserId": "u1"
+    },
+    {
+      "id": "7",
+      "title": "Optimize image loading",
+      "description": "Lazy-load images and add responsive sizes.",
+      "status": "in_progress",
+      "priority": "medium",
+      "dueDate": "2026-12-22",
+      "createdAt": "2026-11-08T09:49:00.000Z",
+      "assignedUserId": "u2"
+    },
+    {
+      "id": "8",
+      "title": "Write unit tests for hooks",
+      "description": "Cover useDebounce and useTasks with Vitest.",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-12-25",
+      "createdAt": "2026-11-09T09:56:00.000Z",
+      "assignedUserId": "u3"
+    },
+    {
+      "id": "9",
+      "title": "Create landing page copy",
+      "description": "Draft headline, features and call to action text.",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-12-28",
+      "createdAt": "2026-11-10T09:03:00.000Z",
+      "assignedUserId": "u4"
+    },
+    {
+      "id": "10",
+      "title": "Fix pagination edge case",
+      "description": "Last page shows empty state when total is a multiple of page size.",
+      "status": "in_progress",
+      "priority": "high",
+      "dueDate": "2026-12-03",
+      "createdAt": "2026-11-11T09:10:00.000Z",
+      "assignedUserId": "u5"
+    },
+    {
+      "id": "11",
+      "title": "Implement error boundary",
+      "description": "Add fallback UI with retry for the task list.",
+      "status": "done",
+      "priority": "medium",
+      "dueDate": "2026-12-06",
+      "createdAt": "2026-11-12T09:17:00.000Z",
+      "assignedUserId": "u1"
+    },
+    {
+      "id": "12",
+      "title": "Review pull requests",
+      "description": "Review the open PRs from the frontend team.",
+      "status": "todo",
+      "priority": "medium",
+      "dueDate": "2026-12-09",
+      "createdAt": "2026-11-13T09:24:00.000Z",
+      "assignedUserId": "u2"
+    },
+    {
+      "id": "13",
+      "title": "Set up staging environment",
+      "description": "Deploy preview builds for every branch.",
+      "status": "in_progress",
+      "priority": "medium",
+      "dueDate": "2026-12-12",
+      "createdAt": "2026-11-14T09:31:00.000Z",
+      "assignedUserId": "u3"
+    },
+    {
+      "id": "14",
+      "title": "Audit accessibility",
+      "description": "Check keyboard navigation and color contrast.",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-12-15",
+      "createdAt": "2026-11-15T09:38:00.000Z",
+      "assignedUserId": "u4"
+    },
+    {
+      "id": "15",
+      "title": "Refactor form components",
+      "description": "Extract reusable field components from TaskForm.",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-12-18",
+      "createdAt": "2026-11-16T09:45:00.000Z",
+      "assignedUserId": "u5"
+    },
+    {
+      "id": "16",
+      "title": "Add skeleton loaders",
+      "description": "Replace spinners with skeleton rows in the table.",
+      "status": "done",
+      "priority": "medium",
+      "dueDate": "2026-12-21",
+      "createdAt": "2026-11-17T09:52:00.000Z",
+      "assignedUserId": "u1"
+    },
+    {
+      "id": "17",
+      "title": "Plan sprint backlog",
+      "description": "Prioritize tasks for the next two-week sprint.",
+      "status": "todo",
+      "priority": "low",
+      "dueDate": "2026-12-24",
+      "createdAt": "2026-11-18T09:59:00.000Z",
+      "assignedUserId": "u2"
+    },
+    {
+      "id": "18",
+      "title": "Fix mobile layout overflow",
+      "description": "Table overflows horizontally on small screens.",
+      "status": "in_progress",
+      "priority": "high",
+      "dueDate": "2026-12-27",
+      "createdAt": "2026-11-19T09:06:00.000Z",
+      "assignedUserId": "u3"
+    },
+    {
+      "id": "19",
+      "title": "Integrate toast notifications",
+      "description": "Show success and error toasts for mutations.",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-12-02",
+      "createdAt": "2026-11-20T09:13:00.000Z",
+      "assignedUserId": "u4"
+    },
+    {
+      "id": "20",
+      "title": "Write README",
+      "description": "Setup steps, scripts and technical decisions.",
+      "status": "todo",
+      "priority": "medium",
+      "dueDate": "2026-12-05",
+      "createdAt": "2026-11-21T09:20:00.000Z",
+      "assignedUserId": "u5"
+    },
+    {
+      "id": "21",
+      "title": "Add search highlighting",
+      "description": "Highlight matching text in task titles.",
+      "status": "todo",
+      "priority": "low",
+      "dueDate": "2026-12-08",
+      "createdAt": "2026-11-22T09:27:00.000Z",
+      "assignedUserId": "u1"
+    },
+    {
+      "id": "22",
+      "title": "Performance profiling",
+      "description": "Find unnecessary re-renders with React DevTools.",
+      "status": "in_progress",
+      "priority": "medium",
+      "dueDate": "2026-12-11",
+      "createdAt": "2026-11-23T09:34:00.000Z",
+      "assignedUserId": "u2"
+    },
+    {
+      "id": "23",
+      "title": "Deploy to production",
+      "description": "Publish the final build and verify the live URL.",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-12-14",
+      "createdAt": "2026-11-24T09:41:00.000Z",
+      "assignedUserId": "u3"
+    },
+    {
+      "title": "Pramod Test",
+      "description": "Test",
+      "dueDate": "2026-12-26",
+      "status": "test",
+      "priority": "test",
+      "id": "gN1sAOg6mFg"
+    },
+    {
+      "title": "Pramod Test ",
+      "description": "Test",
+      "dueDate": "2026-12-26",
+      "status": "test",
+      "priority": "test",
+      "id": "QwPsLLRs6QQ"
+    }
+  ],
+  
+  "$schema": "./node_modules/json-server/schema.json"
+}

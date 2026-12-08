@@ -9,6 +9,8 @@ import type { TableHeaderProps } from "@/shared/types";
 import { SearchInput } from "../../input";
 import { FormProvider } from "../../form";
 import { Dialog } from "../../dialog";
+import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs";
+import { useViewToggle, type ViewMode } from "@/shared/hooks/useViewToggle";
 
 export const TableHeader = ({
   title,
@@ -18,6 +20,7 @@ export const TableHeader = ({
   onActionButtonClick,
   hasFilter = true,
   filterChildren,
+  hasViewOption,
 }: TableHeaderProps) => {
   const { onClose, onOpen, open } = useDisclosure();
 
@@ -27,7 +30,8 @@ export const TableHeader = ({
   const [inputValue, setInputValue] = useState(
     searchParams.get("search") ?? "",
   );
-
+  const view = useViewToggle((state) => state.view);
+  const setView = useViewToggle((state) => state.setView);
   const updateSearch = useDebounceCallback((term: string) => {
     setSearchText?.(term);
 
@@ -84,7 +88,7 @@ export const TableHeader = ({
   return (
     <div className="flex items-center justify-between gap-2">
       <div className="flex items-center gap-2">
-        <span className="font-medium">{title}</span>
+        <span className="font-bold text-[28px]">{title}</span>
 
         {hasSearch && (
           <SearchInput
@@ -117,6 +121,17 @@ export const TableHeader = ({
         )}
         {actionButtonLabel && (
           <Button onClick={onActionButtonClick}>{actionButtonLabel}</Button>
+        )}
+        {hasViewOption && (
+          <Tabs
+            value={view}
+            onValueChange={(value) => setView(value as ViewMode)}
+          >
+            <TabsList>
+              <TabsTrigger value="table">Table</TabsTrigger>
+              <TabsTrigger value="card">Cards</TabsTrigger>
+            </TabsList>
+          </Tabs>
         )}
       </div>
     </div>

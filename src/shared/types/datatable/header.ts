@@ -8,4 +8,5 @@ export type TableHeaderProps = {
   filterChildren?: React.ReactNode;
   actionButtonLabel?: string;
   onActionButtonClick?: VoidFunction;
+  hasViewOption?: boolean;
 };
