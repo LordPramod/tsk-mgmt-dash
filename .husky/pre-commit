@@ -1,0 +1,7 @@
+# Format the files with prettier
+echo "Formatting the files"
+yarn run format
+
+# Build the app
+echo "🔄 Building the app... ⏳"
+yarn build
