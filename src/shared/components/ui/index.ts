@@ -1,2 +1,5 @@
 export * from "./Field";
 export * from "./input-group";
+export * from "./table";
+export * from "./RootTable";
+export * from "./dialog";

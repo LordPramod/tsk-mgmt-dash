@@ -15,3 +15,9 @@ export type TextFieldInputProps = BasicInputProps & {
 
   autoComplete?: string;
 };
+export type SearchInputProps = {
+  value: string;
+  onChange: (value: string) => void;
+
+  placeholder?: string;
+};
