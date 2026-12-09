@@ -1,7 +1,5 @@
 import { Loader2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-
 import { cn } from "@/lib/utils";
 import {
   DialogContent,
@@ -11,6 +9,7 @@ import {
   ShadcnDialog,
 } from "../ui";
 import type { DialogProps } from "@/shared/types";
+import { Button } from "../ui/button";
 
 const sizeClasses: Record<string, string> = {
   xs: "sm:max-w-xs",
@@ -37,6 +36,7 @@ export const Dialog = ({
   justifyContent,
   onAction,
   onCancelAction,
+  actionButtonVariant = "default",
 }: DialogProps) => {
   return (
     <ShadcnDialog
@@ -76,7 +76,11 @@ export const Dialog = ({
             </Button>
 
             {actionButtonLabel !== "" ? (
-              <Button disabled={isActionLoading} onClick={onAction}>
+              <Button
+                disabled={isActionLoading}
+                onClick={onAction}
+                variant={actionButtonVariant}
+              >
                 {isActionLoading && <Loader2 className="animate-spin" />}
                 {actionButtonLabel}
               </Button>

@@ -8,6 +8,7 @@ import { TaskCard } from "./TaskCard";
 import { useGetTaskDetails } from "../hooks";
 import { CreateTaskDialog } from ".";
 import { useTaskColumn } from "../columns/taskTableColumn";
+import { DeleteTaskDialog } from "./DeleteTaskDialog";
 
 export const Task = () => {
   const createDisclosure = useDisclosure();
@@ -37,27 +38,47 @@ export const Task = () => {
         viewDisclosure={viewDisclosure}
         id={id}
       />
-      {view == "table" ? (
-        <DatatableWithAutoPagination
-          header={{
-            hasSearch: true,
-            title: "Tasks",
-            hasFilter: true,
-            searchText: "Search Anything",
-            showHeader: true,
-            actionButtonLabel: " Add Task",
-            onActionButtonClick: createDisclosure.onOpen,
-            hasViewOption: true,
-          }}
-
-          columns={taskColumn}
+      <DeleteTaskDialog disclosure={deleteDisclosure} setId={setId} id={id} />
+      <div className="md:hidden">
+        <TaskCard
           data={taskData ?? []}
-          isLoading={isLoading}
-          autoPagination
+          disclosurse={createDisclosure}
+          editDisclosure={editDisclosure}
+          setId={setId}
+          viewDisclosure={viewDisclosure}
+          deleteDisclosure={deleteDisclosure}
+          id={id}
         />
-      ) : (
-        <TaskCard data={taskData ?? []} />
-      )}
+      </div>
+
+      <div className="hidden md:block">
+        {view === "table" ? (
+          <DatatableWithAutoPagination
+            header={{
+              hasSearch: true,
+              title: "Tasks",
+              showHeader: true,
+              actionButtonLabel: "Add Task",
+              onActionButtonClick: createDisclosure.onOpen,
+              hasViewOption: true,
+            }}
+            columns={taskColumn}
+            data={taskData ?? []}
+            isLoading={isLoading}
+            autoPagination
+          />
+        ) : (
+          <TaskCard
+            data={taskData ?? []}
+            disclosurse={createDisclosure}
+            editDisclosure={editDisclosure}
+            setId={setId}
+            viewDisclosure={viewDisclosure}
+            deleteDisclosure={deleteDisclosure}
+            id={id}
+          />
+        )}
+      </div>
     </div>
   );
 };

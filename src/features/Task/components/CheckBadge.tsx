@@ -1,22 +1,6 @@
+import { priorityColors, statusColors } from "@/shared";
 import { Badge } from "@/shared/components";
 
-const statusColors: Record<
-  string,
-  { bg: string; color: string; label: string }
-> = {
-  todo: { bg: "#F1F5F9", color: "#334155", label: "To do" },
-  in_progress: { bg: "#E0E7FF", color: "#3730A3", label: "In progress" },
-  done: { bg: "#DCFCE7", color: "#166534", label: "Done" },
-};
-
-const priorityColors: Record<
-  string,
-  { bg: string; color: string; label: string }
-> = {
-  low: { bg: "#F1F5F9", color: "#334155", label: "Low" },
-  medium: { bg: "#FEF3C7", color: "#92400E", label: "Medium" },
-  high: { bg: "#FEE2E2", color: "#991B1B", label: "High" },
-};
 export const CheckBadge = ({
   status = "",
   type = "status",

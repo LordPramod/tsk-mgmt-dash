@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@/shared/components/ui/tooltip";
 import { DeleteIcon, EditIcon, EyeOpenIcon } from "@/shared/assets";
 import type { TableActionsProps } from "@/shared/types";
+import { Button } from "../ui/button";
 
 // import { DeleteIcon, EditIcon, EyeOpenIcon } from "@/shared/assets";
 

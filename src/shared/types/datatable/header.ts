@@ -1,12 +1,19 @@
+import type { Dispatch, SetStateAction } from "react";
+
+export type FilterValues = {
+  status: string | null;
+  priority: string | null;
+  sort: string | null;
+};
+
 export type TableHeaderProps = {
   title?: string;
+  description?: string;
+  actionButtonLabel?: string;
+  onActionButtonClick?: () => void;
+  hasViewOption?: boolean;
   showHeader?: boolean;
   hasSearch?: boolean;
   searchText?: string;
-  setSearchText?: (searchText: string) => void;
-  hasFilter?: boolean;
-  filterChildren?: React.ReactNode;
-  actionButtonLabel?: string;
-  onActionButtonClick?: VoidFunction;
-  hasViewOption?: boolean;
+  setSearchText?: Dispatch<SetStateAction<string>>;
 };

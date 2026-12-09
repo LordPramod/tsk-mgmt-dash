@@ -25,3 +25,16 @@ export type CreateTaskType = {
   priority: string;
   dueDate: string;
 };
+export type UpdateTaskByIdType = {
+  data: CreateTaskType;
+  id: number;
+};
+export type TaskCardPropsType = {
+  data: TaskTableType[];
+  disclosurse: DisclosureType;
+  editDisclosure: DisclosureType;
+  setId: Dispatch<SetStateAction<number | undefined>>;
+  id?: number;
+  viewDisclosure: DisclosureType;
+  deleteDisclosure: DisclosureType;
+};

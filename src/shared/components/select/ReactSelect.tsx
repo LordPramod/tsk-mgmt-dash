@@ -13,9 +13,9 @@ export const ReactSelect = ({
   placeholder,
   disabled,
   required,
-  isMulti,
   isSearchable = true,
   extraOnChange,
+  isClearable,
 }: ReactSelectProps) => {
   // this prevents application crash when invalid options
   if (!Array.isArray(options)) options = [];
@@ -38,9 +38,7 @@ export const ReactSelect = ({
     extraOnChange?.(selectedValue);
   };
 
-  const formattedValue = isMulti
-    ? options.filter((item) => field.value?.includes(item.value))
-    : options.find((item) => item.value === field.value);
+  const formattedValue = options.find((item) => item.value === field.value);
   const errorText = error?.message as string;
 
   return (
@@ -51,10 +49,10 @@ export const ReactSelect = ({
       required={required}
     >
       <Select
-        isMulti={isMulti}
         value={formattedValue}
         onChange={handleChange}
         options={options}
+        isClearable={isClearable}
         styles={
           {
             ...selectStyles,
@@ -69,9 +67,9 @@ export const ReactSelect = ({
         components={{
           IndicatorSeparator: undefined,
         }}
-        closeMenuOnSelect={isMulti ? false : true}
+        closeMenuOnSelect={true}
         isSearchable={isSearchable}
-        menuPlacement="auto"
+        // menuPlacement="auto"
       />
     </FormWrapper>
   );

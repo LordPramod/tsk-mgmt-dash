@@ -1,133 +1,212 @@
-import { useState } from "react";
-import { type FieldValues, useForm } from "react-hook-form";
+import { useEffect, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
 import { useSearchParams } from "react-router-dom";
-import { useDebounceCallback } from "usehooks-ts";
+import { Menu, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { useDisclosure } from "@/shared/hooks";
-import type { TableHeaderProps } from "@/shared/types";
 import { SearchInput } from "../../input";
 import { FormProvider } from "../../form";
-import { Dialog } from "../../dialog";
+import { Button } from "../../ui/button";
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs";
 import { useViewToggle, type ViewMode } from "@/shared/hooks/useViewToggle";
+import { ReactSelect } from "../../select";
+import {
+  PRIORITY_OPTIONS,
+  SORT_OPTIONS,
+  STATUS_OPTIONS,
+} from "@/shared/constants";
+import type { FilterValues, TableHeaderProps } from "@/shared/types";
 
 export const TableHeader = ({
   title,
-  hasSearch = true,
-  setSearchText,
+  description,
   actionButtonLabel,
   onActionButtonClick,
-  hasFilter = true,
-  filterChildren,
   hasViewOption,
 }: TableHeaderProps) => {
-  const { onClose, onOpen, open } = useDisclosure();
-
-  const methods = useForm();
   const [searchParams, setSearchParams] = useSearchParams();
-
+  const view = useViewToggle((state) => state.view);
+  const setView = useViewToggle((state) => state.setView);
   const [inputValue, setInputValue] = useState(
     searchParams.get("search") ?? "",
   );
-  const view = useViewToggle((state) => state.view);
-  const setView = useViewToggle((state) => state.setView);
-  const updateSearch = useDebounceCallback((term: string) => {
-    setSearchText?.(term);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    setSearchParams(
-      (prev) => {
-        const updatedParams = new URLSearchParams(prev.toString());
-        if (term.trim()) {
-          updatedParams.set("search", term);
-        } else {
-          updatedParams.delete("search");
-        }
-        // Reset page to 1 when searching
-        updatedParams.set("page", "1");
-        return updatedParams;
-      },
-      { replace: true },
-    );
-  }, 500);
+  const searchParamsRef = useRef(searchParams);
+  searchParamsRef.current = searchParams;
 
-  const handleSearchChange = (value: string) => {
-    setInputValue(value);
-    updateSearch(value);
-  };
+  const setSearchParamsRef = useRef(setSearchParams);
+  setSearchParamsRef.current = setSearchParams;
 
-  const onSubmit = <T extends FieldValues>(data: T) => {
-    setSearchParams((prev) => {
-      const updatedParams = new URLSearchParams(prev.toString());
+  const sortBy = searchParams.get("sortBy");
+  const order = searchParams.get("order");
 
-      Object.entries(data).forEach(([key, value]) => {
-        if (value) {
-          updatedParams.set(key, value as string);
-        } else {
-          updatedParams.delete(key);
-        }
-      });
+  const methods = useForm<FilterValues>({
+    defaultValues: {
+      status: searchParams.get("status"),
+      priority: searchParams.get("priority"),
+      sort: sortBy && order ? `${sortBy}:${order}` : null,
+    },
+  });
 
-      // Reset page to 1
-      updatedParams.set("page", "1");
-      return updatedParams;
+  const updateParams = (changes: Record<string, string | null | undefined>) => {
+    const current = searchParamsRef.current;
+    const next = new URLSearchParams(current);
+
+    Object.entries(changes).forEach(([key, value]) => {
+      if (value) {
+        next.set(key, value);
+      } else {
+        next.delete(key);
+      }
     });
-    onClose();
+
+    if (next.toString() === current.toString()) return;
+
+    next.set("page", "1");
+    setSearchParamsRef.current(next, { replace: true });
   };
 
-  const onClear = () => {
-    const newParams = new URLSearchParams();
-    newParams.set("page", "1");
+  useEffect(() => {
+    const term = inputValue.trim();
+    if (term === (searchParamsRef.current.get("search") ?? "")) return;
 
-    setSearchParams(newParams);
-    setInputValue("");
-    methods.reset({});
-    onClose();
-  };
+    const timer = setTimeout(() => updateParams({ search: term }), 500);
+    return () => clearTimeout(timer);
+  }, [inputValue]);
+
+  useEffect(() => {
+    const subscription = methods.watch((values) => {
+      const [sortByValue, orderValue] = values.sort
+        ? values.sort.split(":")
+        : [null, null];
+
+      updateParams({
+        status: values.status,
+        priority: values.priority,
+        sortBy: sortByValue,
+        order: orderValue,
+      });
+    });
+    return () => subscription.unsubscribe();
+  }, [methods]);
 
   return (
-    <div className="flex items-center justify-between gap-2">
-      <div className="flex items-center gap-2">
-        <span className="font-bold text-[28px]">{title}</span>
-
-        {hasSearch && (
-          <SearchInput
-            value={inputValue}
-            onChange={handleSearchChange}
-            placeholder="Search..."
-          />
-        )}
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 sm:text-[28px]">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-1 text-sm text-slate-600">{description}</p>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="md:hidden"
+            aria-label={mobileMenuOpen ? "Close task menu" : "Open task menu"}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </Button>
+          {actionButtonLabel && (
+            <Button className="h-11" onClick={onActionButtonClick}>
+              {actionButtonLabel}
+            </Button>
+          )}
+        </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        {hasFilter && (
-          <>
-            <Button onClick={onOpen}>Filter</Button>
-            <Dialog
-              open={open}
-              onClose={onClose}
-              title="Filter"
-              actionButtonLabel="Apply"
-              cancelButtonLabel="Clear"
-              onAction={methods.handleSubmit(onSubmit)}
-              onCancelAction={methods.handleSubmit(onClear)}
-              justifyContent="space-between"
-            >
-              <FormProvider methods={methods} onSubmit={onSubmit}>
-                {filterChildren}
-              </FormProvider>
-            </Dialog>
-          </>
-        )}
-        {actionButtonLabel && (
-          <Button onClick={onActionButtonClick}>{actionButtonLabel}</Button>
-        )}
+      {mobileMenuOpen && (
+        <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 md:hidden">
+          <SearchInput
+            value={inputValue}
+            onChange={setInputValue}
+            placeholder="Search by title..."
+          />
+
+          <FormProvider methods={methods} onSubmit={() => undefined}>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="min-w-0">
+                <ReactSelect
+                  name="status"
+                  options={STATUS_OPTIONS}
+                  placeholder="Filter By"
+                  isClearable
+                />
+              </div>
+              <div className="min-w-0">
+                <ReactSelect
+                  name="priority"
+                  options={PRIORITY_OPTIONS}
+                  placeholder="Filter Priority"
+                  isClearable
+                />
+              </div>
+              <div className="col-span-2 min-w-0">
+                <ReactSelect
+                  name="sort"
+                  options={SORT_OPTIONS}
+                  placeholder="Sort by"
+                  isClearable
+                />
+              </div>
+            </div>
+          </FormProvider>
+        </div>
+      )}
+
+      <div className="hidden flex-col gap-3 md:flex md:flex-row md:flex-wrap md:items-center">
+        <div className="w-full sm:max-w-[340px]">
+          <SearchInput
+            value={inputValue}
+            onChange={setInputValue}
+            placeholder="Search by title..."
+          />
+        </div>
+
+        <div className="w-full sm:w-auto">
+          <FormProvider methods={methods} onSubmit={() => undefined}>
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center">
+              <div className="min-w-0 sm:w-[170px]">
+                <ReactSelect
+                  name="status"
+                  options={STATUS_OPTIONS}
+                  placeholder="Filter By"
+                  isClearable
+                />
+              </div>
+              <div className="min-w-0 sm:w-[170px]">
+                <ReactSelect
+                  name="priority"
+                  options={PRIORITY_OPTIONS}
+                  placeholder="Filter Priority"
+                  isClearable
+                />
+              </div>
+              <div className="col-span-2 min-w-0 sm:col-span-1 sm:w-[190px]">
+                <ReactSelect
+                  name="sort"
+                  options={SORT_OPTIONS}
+                  placeholder="Sort by"
+                  isClearable
+                />
+              </div>
+            </div>
+          </FormProvider>
+        </div>
+
         {hasViewOption && (
           <Tabs
+            className="w-full sm:ml-auto sm:w-auto"
             value={view}
             onValueChange={(value) => setView(value as ViewMode)}
           >
-            <TabsList>
+            <TabsList className="h-11 w-full sm:w-auto">
               <TabsTrigger value="table">Table</TabsTrigger>
               <TabsTrigger value="card">Cards</TabsTrigger>
             </TabsList>

@@ -9,6 +9,8 @@ export type DialogProps = {
   scrollBehavior?: "inside" | "outside";
   closeOnEscape?: boolean;
   closeOnInteractOutside?: boolean;
+  actionButtonVariant?:
+    "default" | "link" | "outline" | "secondary" | "ghost" | "destructive";
   hasFooter?: boolean;
   actionButtonLabel?: string;
   cancelButtonLabel?: string;
