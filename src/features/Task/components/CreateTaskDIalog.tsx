@@ -3,6 +3,7 @@ import {
   FormProvider,
   ReactSelect,
   SkeletonForm,
+  TextAreaFieldInput,
   TextFieldInput,
 } from "@/shared/components";
 import { DateSelector } from "@/shared/components/ui/DateSelector";
@@ -93,7 +94,7 @@ export const CreateTaskDialog = ({
               />
             </div>
             <div className="min-w-0 md:col-span-2">
-              <TextFieldInput
+              <TextAreaFieldInput
                 name="description"
                 label="Description"
                 required

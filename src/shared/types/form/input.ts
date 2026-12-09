@@ -21,3 +21,23 @@ export type SearchInputProps = {
 
   placeholder?: string;
 };
+export type TextAreaInputProps = {
+  labelHelper?: string;
+
+  name: string;
+  label?: string;
+  placeholder?: string;
+
+  handleChange?: (value: string | number) => void;
+  required?: boolean;
+  disabled?: boolean;
+  isReadOnly?: boolean;
+  leftElement?: React.ReactNode;
+
+  triggers?: string[];
+
+  rightIcon?: React.ReactNode;
+
+  autoCompletionFn?: (rawInput: string) => string;
+  autoCompletionOmissionFn?: (rawInput: string) => string;
+};
