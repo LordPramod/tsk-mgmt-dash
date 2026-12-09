@@ -19,7 +19,11 @@ export class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("An error occurred while rendering the application.", error, errorInfo);
+    console.error(
+      "An error occurred while rendering the application.",
+      error,
+      errorInfo,
+    );
   }
 
   render() {

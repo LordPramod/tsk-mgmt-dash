@@ -102,13 +102,13 @@ http://localhost:5173
 
 ## Available Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Run TypeScript checks and create a production build |
-| `npm run lint` | Run ESLint |
-| `npm run preview` | Preview the production build locally |
-| `npm run format` | Format source files with Prettier |
+| Command           | Purpose                                             |
+| ----------------- | --------------------------------------------------- |
+| `npm run dev`     | Start the Vite development server                   |
+| `npm run build`   | Run TypeScript checks and create a production build |
+| `npm run lint`    | Run ESLint                                          |
+| `npm run preview` | Preview the production build locally                |
+| `npm run format`  | Format source files with Prettier                   |
 
 ## How the Interface Works
 
@@ -131,13 +131,13 @@ The task header also moves search, status, priority, sorting, and view controls 
 
 The frontend communicates with the API through Axios.
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/tasks` | Retrieve tasks |
-| `GET` | `/tasks/:id` | Retrieve one task |
-| `POST` | `/tasks` | Create a task |
-| `PUT` | `/tasks/:id` | Update a task |
-| `DELETE` | `/tasks/:id` | Delete a task |
+| Method   | Endpoint     | Purpose           |
+| -------- | ------------ | ----------------- |
+| `GET`    | `/tasks`     | Retrieve tasks    |
+| `GET`    | `/tasks/:id` | Retrieve one task |
+| `POST`   | `/tasks`     | Create a task     |
+| `PUT`    | `/tasks/:id` | Update a task     |
+| `DELETE` | `/tasks/:id` | Delete a task     |
 
 Each task currently contains:
 

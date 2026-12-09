@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useController, useFormContext } from "react-hook-form";
-import { format, isValid, parse } from "date-fns";
+import { format, isBefore, isValid, parse, startOfToday } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 
 import { FormWrapper } from "../wrapper";
@@ -33,7 +33,7 @@ export const DateSelector = ({
   const date = parsed && isValid(parsed) ? parsed : undefined;
 
   const handleSelect = (selected: Date | undefined) => {
-    if (disabled) return;
+    if (disabled || (selected && isBefore(selected, startOfToday()))) return;
 
     const formatted = selected ? format(selected, VALUE_FORMAT) : "";
 
@@ -71,7 +71,12 @@ export const DateSelector = ({
         </PopoverTrigger>
 
         <PopoverContent className="w-auto p-0" align="start">
-          <Calendar mode="single" selected={date} onSelect={handleSelect} />
+          <Calendar
+            mode="single"
+            selected={date}
+            onSelect={handleSelect}
+            disabled={{ before: startOfToday() }}
+          />
         </PopoverContent>
       </Popover>
     </FormWrapper>
